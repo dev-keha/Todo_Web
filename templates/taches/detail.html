@@ -1,0 +1,16 @@
+{% extends "taches/base.html" %}
+
+{% block titre %}{{ tache.titre }}{% endblock %}
+
+{% block contenu %}
+  <h1 class="{% if tache.terminee %}terminee{% endif %}">{{ tache.titre }}</h1>
+  <p>{{ tache.description|default:"Pas de description."|linebreaksbr }}</p>
+  <table>
+    <tr><th>Catégorie</th><td><a href="{% url 'taches:par_categorie' tache.categorie.id %}">{{ tache.categorie.nom }}</a></td></tr>
+    <tr><th>Priorité</th><td class="{{ tache.priorite }}">{{ tache.get_priorite_display }}</td></tr>
+    <tr><th>Échéance</th><td>{{ tache.echeance|date:"l j F Y"|default:"Aucune" }}</td></tr>
+    <tr><th>Statut</th><td>{% if tache.terminee %}Terminée{% else %}À faire{% endif %}</td></tr>
+    <tr><th>Créée le</th><td>{{ tache.date_creation|date:"d/m/Y à H:i" }}</td></tr>
+  </table>
+  <p><a href="{% url 'taches:liste' %}">← Retour à la liste</a></p>
+{% endblock %}

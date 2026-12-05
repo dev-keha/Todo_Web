@@ -1,0 +1,28 @@
+{% extends "taches/base.html" %}
+
+{% block titre %}{% if categorie_active %}{{ categorie_active.nom }}{% else %}Toutes les tâches{% endif %}{% endblock %}
+
+{% block contenu %}
+  <h1>{% if categorie_active %}Tâches : {{ categorie_active.nom }}{% else %}Toutes les tâches{% endif %}</h1>
+  {% if taches %}
+    <table>
+      <thead>
+        <tr><th>Tâche</th><th>Catégorie</th><th>Priorité</th><th>Échéance</th><th>Statut</th></tr>
+      </thead>
+      <tbody>
+        {% for tache in taches %}
+          <tr>
+            <td class="{% if tache.terminee %}terminee{% endif %}"><a href="{% url 'taches:detail' tache.pk %}">{{ tache.titre }}</a></td>
+            <td>{{ tache.categorie.nom }}</td>
+            <td class="{{ tache.priorite }}">{{ tache.get_priorite_display }}</td>
+            <td>{{ tache.echeance|date:"d/m/Y"|default:"—" }}</td>
+            <td>{% if tache.terminee %}Terminée{% else %}À faire{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p>{{ taches|length }} tâche{{ taches|length|pluralize }}.</p>
+  {% else %}
+    <p>Aucune tâche pour le moment.</p>
+  {% endif %}
+{% endblock %}
